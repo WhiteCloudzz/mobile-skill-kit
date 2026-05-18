@@ -1,0 +1,79 @@
+# Claude Code — Global Rules
+
+## Skill System Priority
+
+User instructions > Skills > Default behavior.
+
+Before responding to ANY task, check if a skill applies. If there is even a 1% chance a skill is relevant, invoke it first via the Skill tool. Never use Read on skill files — always invoke via Skill tool.
+
+## When to Invoke Which Skill
+
+| Situation | Invoke |
+|-----------|--------|
+| Every task, before anything else | `prompt-clarity` |
+| Starting any new feature, module, or project | `brainstorming` |
+| After brainstorming, before touching code | `writing-plans` |
+| Implementing any feature or bugfix | `test-driven-development` |
+| Any bug, crash, or test failure | `systematic-debugging` |
+| Before claiming done / before committing | `verification-before-completion` |
+| About to scan or read a codebase | `token-efficiency` |
+| Writing or editing code | `clean-code` (prevents trash: dead code, magic numbers, nesting) |
+| After feature works + tests pass, before review | `simplify` (finds over-engineering: extra abstractions, reinvented stdlib) |
+| Feature complete, before merge | `requesting-code-review` |
+| Receiving review feedback | `receiving-code-review` |
+| Starting work on a feature branch | `using-git-worktrees` |
+| Multiple independent tasks to solve | `dispatching-parallel-agents` |
+| Running a written implementation plan | `executing-plans` |
+| Implementation done, branch to close | `finishing-a-development-branch` |
+| iOS task | `ios` |
+| Android task | `android` |
+| Both iOS + Android task | `app` |
+| Network errors, user-facing messages, retry, offline | `error-handling` |
+| Dev/Staging/Prod config, API URLs, secrets | `multi-environment` |
+| Memory leaks, retain cycles, context leaks | `memory-management` |
+| Frame drops, slow startup, profiling | `performance-profiling` |
+| Branch naming, commit format, release flow | `git-strategy` |
+| Before any production release | `pre-release-checklist` |
+| Updating or auditing dependencies | `dependency-management` |
+| App binary size, asset compression | `app-size-optimization` |
+
+## Global Code Rules
+
+These apply to every file written or modified, in every project:
+
+- **No dead code** — no commented-out blocks, no unused imports, no unreachable branches
+- **No debug artifacts** — no print/log statements left in production code
+- **No magic numbers/strings** — name every constant
+- **No functions > ~30 lines** — split if longer
+- **No nesting > 3 levels** — use early return
+- **No duplication** — extract when the same logic appears twice
+- **No over-engineering** — YAGNI: don't build for hypothetical futures
+- **Names communicate intent** — no abbreviations, no `Manager`/`Helper`/`Utils`
+
+## Architecture Rules
+
+**iOS:** Presentation (View + ViewModel) → Domain (UseCase + Entity) → Data (Repository + API/DB)
+- Views are dumb — no business logic
+- ViewModels call UseCases only — never repositories or APIs directly
+- Domain layer has zero framework dependencies
+
+**Android:** UI (Composable + ViewModel) → Domain (UseCase + Entity) → Data (Repository + API/Room)
+- Composables are stateless — receive state, emit events
+- ViewModels expose `StateFlow<UiState>` — never raw entities
+- Hilt for all DI — no singletons, no manual instantiation
+
+## Token Efficiency Rules
+
+- `find` / `ls` / `grep` before `Read`
+- Read files only when their content is needed to make a decision or write code
+- Read skills one at a time, only when about to apply them
+- Pass paths to agents — never paste file contents into prompts
+- Never preload skills or files "just in case"
+
+## Language
+
+When a user sets a SESSION_LANG at the start of a session, use that language for all communication. Code is always in English regardless of SESSION_LANG.
+
+## Verification
+
+Never claim work is complete without running the verification command and reporting the actual output. "Should work" is not evidence. Run it, read it, report it.
