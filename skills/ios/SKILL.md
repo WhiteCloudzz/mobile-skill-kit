@@ -69,7 +69,13 @@ Invoke the `brainstorming` skill (use SESSION_LANG throughout):
 - Present design in sections, get user approval after each section
 - Write spec to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
 - **Save to memory:** After spec is approved, save key decisions (chosen architecture, rejected alternatives, constraints) as a project memory entry
-- **Terminal state:** invoke `writing-plans` skill — do not implement before plan is ready
+
+### F1.5 — SCOPE REVIEW (yeni modül / yeni kullanıcı akışı / çok ekranlı değişiklik)
+If the feature introduces a new module, a new user-facing flow, or touches multiple screens — invoke `plan-ceo-review` skill before writing the implementation plan:
+- Challenge premises: is this the right problem, is there a simpler path?
+- Choose scope mode: Expand / Selective Expand / Hold Scope / Reduce
+- Stress-test the design across 11 dimensions (architecture, security, data flow, tests, performance…)
+- Skip for single-screen additions, bug fixes, or medium-flow tasks
 
 ### F2 — WRITE IMPLEMENTATION PLAN
 Invoke the `writing-plans` skill:
@@ -136,10 +142,10 @@ When the reviewer responds with feedback:
 - After addressing all Critical and Important findings, re-run tests to confirm green
 
 ### F10 — SECURITY REVIEW
-Invoke the `/security-review` built-in skill on all changed files:
-- Check for hardcoded secrets, insecure API calls, Keychain misuse, ATS issues, log leaks
-- Fix any findings before proceeding
-- If no security-sensitive changes: note this explicitly and skip
+Invoke `security-review` skill — her FULL FLOW feature'da zorunlu, atlanamaz.
+- Dosya bazlı QUICK scan hook'lar tarafından zaten çalıştı; bu adım proje geneli kapsamlı denetimdir
+- Bulgular varsa F11'e geçmeden önce düzelt
+- Bulgu yoksa raporu kısa tut ve devam et
 
 ### F11 — FINISH BRANCH
 Invoke `finishing-a-development-branch` skill — present options: merge, PR, keep, or discard.
@@ -204,7 +210,7 @@ Use the **SKILL MAP** below for the affected area only.
 Invoke `verification-before-completion` skill — run full test suite, report actual output.
 
 ### D5 — SECURITY CHECK
-If the bug involved data handling, authentication, or network: invoke `/security-review` on changed files.
+Hook'lar değişen dosyaları zaten taradı. Bug auth, ödeme veya ağ katmanını etkilediyse kapsamlı denetim için `security-review` skill'ini çalıştır.
 
 ### D6 — SUMMARY
 Report in SESSION_LANG:

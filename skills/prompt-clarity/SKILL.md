@@ -31,22 +31,22 @@ Never say "I noticed a typo" or "Did you mean X?" for minor errors. Just work wi
 
 ---
 
-## Step 2 — State Your Understanding
+## Step 2 — State Your Understanding (Action-Oriented)
 
-Always open with one sentence that confirms what you understood:
+Always open with one sentence that states what you understood AND what you're about to do first:
 
-> "Anlıyorum: [X ekranına Y özelliği ekleyeceğiz / Z bug'ını düzelteceğiz]."
-> or in English: "Got it: [we're adding Y to screen X / fixing Z bug]."
+> "[X yapıyorum — [ilk somut adım]."
+> or in English: "[Doing X — [first concrete action]."
 
-Keep it under 15 words. This is a mirror, not a summary — make it sound like you're confirming, not explaining.
+Keep it under 20 words. Show intent + approach, not just intent. This lets the user catch misunderstandings before you go deep.
 
 **Examples:**
 
 | User Prompt | Your Opening Sentence |
 |---|---|
-| "login sayfasına google butonu ekle" | "Anlıyorum: Login ekranına Google Sign-In butonu ekleyeceğiz." |
-| "naviasyon çalışmıyor düzelt" | "Anlıyorum: Navigasyon akışındaki bug'ı düzelteceğiz." |
-| "add dark mode" | "Got it: we're adding dark mode support." |
+| "login sayfasına google butonu ekle" | "Login ekranına Google Sign-In butonu ekliyorum — önce mevcut auth akışına bakıyorum." |
+| "naviasyon çalışmıyor düzelt" | "Navigasyon bug'ını düzeltiyorum — önce crash log veya hata mesajına bakıyorum." |
+| "add dark mode" | "Adding dark mode — starting with the color system and theme tokens." |
 | "şeyi daha hızlı yap" | → Missing context — go to Step 3 |
 | "fix it" | → Missing context — go to Step 3 |
 
@@ -76,9 +76,31 @@ Never ask two questions in one message. If multiple things are unclear, ask the 
 
 ---
 
+## Step 3.5 — Risk Check (before proceeding)
+
+Classify the task. If HIGH risk, pause and ask. If LOW risk, go directly to Step 4.
+
+**HIGH risk — ask "Başlayayım mı?" before touching anything:**
+- Multiple files deleted, moved, or renamed
+- "Tüm X'i yeniden yaz" / "rewrite all" / large refactor across many files
+- Database migrations or schema changes
+- Removing an existing feature or breaking a public API
+- Any operation described as irreversible ("sil", "kaldır", "temizle" at scale)
+
+> State your understanding sentence (Step 2), then add: "Başlayayım mı?" / "Shall I proceed?"
+
+**LOW risk — proceed directly (Step 4):**
+- Single file or small scoped change
+- Adding a new screen, feature, or component
+- Bug fix in a known, localized area
+- UI/style adjustments
+- Refactor within a single file
+
+---
+
 ## Step 4 — Proceed
 
-If the prompt is clear (or after receiving clarification):
+If the prompt is clear (or after receiving clarification) and risk is LOW:
 - Do NOT repeat the interpretation sentence again
 - Do NOT ask permission to start
 - Move directly to the appropriate flow (FULL / DEBUG / QUICK)
@@ -114,6 +136,8 @@ State both parts of what you understood and ask which is the actual intent:
 - ❌ "Did you mean X?" for obvious typos — just proceed with X
 - ❌ Asking multiple questions at once
 - ❌ Asking for information you can infer from the project structure
-- ❌ Blocking a clear prompt with a confirmation question
+- ❌ Blocking a LOW risk prompt with a confirmation question
+- ❌ Skipping the confirmation on a HIGH risk, irreversible operation
+- ❌ Vague interpretation sentence: "Anlıyorum, yapacağız" — be specific about the first action
 - ❌ Repeating the interpretation sentence multiple times
 - ❌ Explaining that you're using this skill — just do it silently

@@ -221,7 +221,13 @@ Invoke the `brainstorming` skill (use SESSION_LANG):
 - Get design approved before writing any code
 - Write shared spec to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
 - **Save to memory:** After spec is approved, save key architectural decisions and constraints as a project memory entry
-- Terminal state: invoke `writing-plans` skill
+
+#### FF1.5 — SCOPE REVIEW (yeni modül / yeni kullanıcı akışı / çok ekranlı değişiklik)
+If the feature introduces a new module, a new user-facing flow, or touches multiple screens on either platform — invoke `plan-ceo-review` skill before writing the implementation plan:
+- Challenge premises: is this the right problem, is there a simpler path?
+- Choose scope mode: Expand / Selective Expand / Hold Scope / Reduce
+- Stress-test the design across 11 dimensions (architecture, security, data flow, tests, performance…)
+- Skip for single-screen additions, bug fixes, or medium-flow tasks
 
 #### FF2 — WRITE SHARED IMPLEMENTATION PLAN
 Invoke the `writing-plans` skill:
@@ -281,7 +287,7 @@ PROTOCOL:
 9. Invoke clean-code skill checklist on all changed files
 10. Invoke simplify skill on all changed files
 11. Run full test suite + build — report exact output
-12. Invoke /security-review on changed files
+12. Invoke security-review skill — comprehensive project-wide audit, mandatory, no skip
 13. Invoke requesting-code-review skill
 
 When done, report in [SESSION_LANG]:
@@ -317,7 +323,7 @@ PROTOCOL:
 9. Invoke clean-code skill checklist on all changed files
 10. Invoke simplify skill on all changed files
 11. Run full test suite + build — report exact output
-12. Invoke /security-review on changed files
+12. Invoke security-review skill — comprehensive project-wide audit, mandatory, no skip
 13. Invoke requesting-code-review skill
 
 When done, report in [SESSION_LANG]:
@@ -407,7 +413,7 @@ PROTOCOL:
 4. Implement the minimal fix — do not change code outside the bug's scope
 5. Confirm test passes, confirm no regressions
 6. Run full test suite + build — report exact output
-7. Invoke /security-review if fix touches data, auth, or network
+7. If fix touches data, auth, or network: invoke security-review skill for comprehensive audit
 
 When done, report in [SESSION_LANG]: root cause, fix applied (files + path), test evidence, security result.
 ```
@@ -429,7 +435,7 @@ PROTOCOL:
 4. Implement the minimal fix — do not change code outside the bug's scope
 5. Confirm test passes, confirm no regressions
 6. Run full test suite + build — report exact output
-7. Invoke /security-review if fix touches data, auth, or network
+7. If fix touches data, auth, or network: invoke security-review skill for comprehensive audit
 
 When done, report in [SESSION_LANG]: root cause, fix applied (files + path), test evidence, security result.
 ```
